@@ -1,0 +1,20 @@
+
+services:
+  - type: web
+    name: taxi-amigao
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run app.py --server.address 0.0.0.0 --server.port $PORT
+    autoDeployTrigger: commit
+
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+
+      - key: DATABASE_URL
+        sync: false
+
+      - key: MAP_USER_AGENT
+        value: taxi-amigao/1.0
+
