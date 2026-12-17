@@ -1,1 +1,0 @@
-"""Pacote de acesso ao banco de dados do TAXI AMIGÃO."""
